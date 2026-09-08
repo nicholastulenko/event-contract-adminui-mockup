@@ -1,0 +1,9 @@
+# Allow Railway to install devDependencies if needed during build
+[phases.install]
+cmds = ["npm install"]
+
+[phases.build]
+cmds = ["npm run build --if-present"]
+
+[start]
+cmd = "npm start"

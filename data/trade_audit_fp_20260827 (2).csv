@@ -1,0 +1,4 @@
+trade_id,customer_id,market_ticker,position_pre_trade_fp,position_post_trade_fp,trade_price_yes_dollars,trade_side,trade_size_contracts_fp,trade_cost_pre_fee_dollars,trade_payout_dollars,fee_dollars,execution_timestamp,is_block_trade,exchange_index
+072130c4-bf29-bb44-0223-f66bc0caae77,e8044523-ccc5-41dd-997b-987b3f4dd48c_324763648,KXINXU-26AUG27H1000-T7719.9999,0.00,1.00,0.9800,yes,1.00,0.980000,0.0000,0.010000,2026-08-27T07:56:44-04:00,false,0
+07214e21-b489-bb35-d166-00999312a60b,e8044523-ccc5-41dd-997b-987b3f4dd48c_324763648,KXINXU-26AUG27H1000-T7709.9999,0.00,1.00,0.9800,yes,1.00,0.980000,0.0000,0.010000,2026-08-27T07:56:44-04:00,false,0
+07210f23-68a1-9e4a-a7a3-b16bfbf1f705,e8044523-ccc5-41dd-997b-987b3f4dd48c_323751897,KXNFLGAME-26SEP13GBMIN-MIN,-4.00,-3.00,0.5300,yes,1.00,0.530000,1.0000,0.010000,2026-08-27T14:45:28-04:00,false,0

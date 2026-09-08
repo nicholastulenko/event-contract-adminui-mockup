@@ -1,0 +1,15 @@
+{
+  "name": "event-contract-adminui-mockup",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static AdminUI prototype for event contract screen mockups",
+  "scripts": {
+    "start": "serve . -l ${PORT:-3000}"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}

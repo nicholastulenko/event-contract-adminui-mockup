@@ -1,0 +1,3 @@
+settlement_id,customer_id,market_tickers,settlement_amount_pre_fee_dollars,fee_dollars,contracts_fp,yes_settlement_value_dollars
+01a04387-67e6-76da-83c1-77f786788b5a,e8044523-ccc5-41dd-997b-987b3f4dd48c_324763648,KXINXU-26AUG27H1000-T7709.9999,0.000000,0.000000,1.00,0.0000
+01a04387-67e6-76da-83c1-77f786788b5a,e8044523-ccc5-41dd-997b-987b3f4dd48c_324763648,KXINXU-26AUG27H1000-T7719.9999,0.000000,0.000000,1.00,0.0000

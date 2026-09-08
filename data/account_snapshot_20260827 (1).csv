@@ -1,0 +1,2 @@
+account_id,account_type,report_date,beginning_cash_balance,deposits_withdrawals,transfer_fees,interest_received,interest_accrued,premiums_paid,trade_payouts,trade_fees,market_settlements_received,settlement_fees,ending_cash_balance,market_value,unrealized_pnl,total_equity
+e8044523-ccc5-41dd-997b-987b3f4dd48c,fcm,2026-08-27,9971.56,0.00,0.00,0.00,1.08,-2.490000,1.00,-0.030000,0.00,0.000000,9970.04,17.845000,-0.920000,9987.885000
