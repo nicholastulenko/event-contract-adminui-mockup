@@ -6,34 +6,57 @@
     <title>AdminUI Prediction Markets Mockup V2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="assets/css/admin-ui.css" />
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar">
-        <div class="sidebar-brand">
-          <h1>AdminUI Prototype</h1>
-          <p>Prediction Markets · V2</p>
+        <div class="sidebar-user">
+          <div class="user-avatar" aria-hidden="true"></div>
+          <div class="user-meta">
+            <strong>Nicholas Tulenko</strong>
+            <span>Admin UI</span>
+          </div>
         </div>
-        <nav id="sidebar-nav" aria-label="Prototype navigation"></nav>
+
+        <div class="sidebar-search">
+          <input type="search" placeholder="Quick search..." aria-label="Quick search" />
+          <span class="search-kbd">⌘K</span>
+        </div>
+
+        <div class="sidebar-section">Navigation</div>
+
+        <nav class="sidebar-nav-tree" aria-label="Prototype navigation">
+          <details class="nav-group" open>
+            <summary class="nav-group-label">
+              <span class="nav-icon">⚙</span>
+              Trading
+            </summary>
+            <details class="nav-group nav-subgroup" open>
+              <summary class="nav-group-label nav-subgroup-label">Ledgie</summary>
+              <div id="sidebar-nav"></div>
+            </details>
+          </details>
+        </nav>
       </aside>
 
       <div class="main-column">
         <div class="prototype-banner">
-          V2 mockup from Whimsical spec · Account 324763648 · Trade date 2026-08-27 · Hover
-          <strong>i</strong> icons for change rationale · Settlement recon shows break (Ledgie posting not live)
+          Prototype V2 · Account 324763648 · Trade date 2026-08-27 · Hover
+          <strong>i</strong> for change notes
         </div>
 
-        <header class="topbar">
-          <div class="breadcrumbs">AdminUI / <strong id="breadcrumb-current">Ledgie</strong></div>
-          <div class="topbar-actions">
-            <button class="btn btn-small" type="button">Help</button>
-            <button class="btn btn-small" type="button">Profile</button>
-          </div>
-        </header>
-
-        <main class="page-content" id="page-root"></main>
+        <main class="page-content">
+          <header class="page-hero" id="page-hero">
+            <h1 id="page-title">Ledgie</h1>
+            <p id="page-subtitle">Prediction markets mock screens</p>
+          </header>
+          <div id="page-root"></div>
+        </main>
       </div>
     </div>
 

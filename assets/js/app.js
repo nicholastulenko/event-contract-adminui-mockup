@@ -33,8 +33,43 @@ function renderBadge(value) {
 function renderCell(column, row) {
   const value = row[column.key] ?? "";
   if (column.type === "badge") return renderBadge(value);
+  if (column.key === "symbol" || column.key === "tradeId") {
+    const cls = column.highlight || row.highlight ? "cell-new" : "";
+    return `<a href="#" class="data-link ${cls}" onclick="return false">${escapeHtml(value)}</a>`;
+  }
   if (column.highlight || row.highlight) return `<span class="cell-new">${escapeHtml(value)}</span>`;
   return escapeHtml(value);
+}
+
+function renderTableFooter(rowCount) {
+  return `
+    <div class="table-footer">
+      <div>Page Size <select><option>100</option></select></div>
+      <div class="pagination">
+        <button type="button">Previous</button>
+        <span class="page-num">1</span>
+        <button type="button">Next</button>
+      </div>
+    </div>`;
+}
+
+function renderTable(columns, rows) {
+  const head = columns
+    .map(
+      (col) =>
+        `<th class="${col.highlight ? "col-new" : ""}">
+          <span class="header-with-tip">${col.label}${renderInfoTip(col.info)}</span>
+        </th>`
+    )
+    .join("");
+  const body = rows
+    .map((row) => {
+      const rowClass = row.highlight || row.status === "Break" || row.status === "Unmatched" ? "row-break" : "";
+      const cells = columns.map((col) => `<td class="${col.highlight ? "col-new" : ""}">${renderCell(col, row)}</td>`).join("");
+      return `<tr class="${rowClass}">${cells}</tr>`;
+    })
+    .join("");
+  return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${renderTableFooter(rows.length)}`;
 }
 
 function renderDateFilters() {
@@ -84,25 +119,6 @@ function renderSubTabs(page, active) {
         )
         .join("")}
     </div>`;
-}
-
-function renderTable(columns, rows) {
-  const head = columns
-    .map(
-      (col) =>
-        `<th class="${col.highlight ? "col-new" : ""}">
-          <span class="header-with-tip">${col.label}${renderInfoTip(col.info)}</span>
-        </th>`
-    )
-    .join("");
-  const body = rows
-    .map((row) => {
-      const rowClass = row.highlight || row.status === "Break" || row.status === "Unmatched" ? "row-break" : "";
-      const cells = columns.map((col) => `<td class="${col.highlight ? "col-new" : ""}">${renderCell(col, row)}</td>`).join("");
-      return `<tr class="${rowClass}">${cells}</tr>`;
-    })
-    .join("");
-  return `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 function renderMetrics() {
@@ -375,44 +391,33 @@ function renderPageBody(page) {
 }
 
 function renderPagePanel(page) {
+  const sectionTitle = page.sectionTitle || "Results";
   return `
     <section class="page-panel" data-page="${page.id}" id="page-${page.id}">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="header-with-tip">${page.title}${renderInfoTip(page.pageInfo)}</h2>
-            <p>Account <strong>${data.accountNo}</strong> · Trade date <strong>${data.tradeDate}</strong> · Prototype V2</p>
-          </div>
-          <div class="topbar-actions">
+      <div class="content-section">
+        <div class="section-toolbar">
+          <h2>${sectionTitle}${renderInfoTip(page.pageInfo)}</h2>
+          <div class="section-actions">
             <button class="btn btn-small" type="button">Refresh</button>
             <button class="btn btn-primary btn-small" type="button">Export</button>
           </div>
         </div>
         ${renderDateFilters()}
         <div class="panel-body" id="body-${page.id}">${renderPageBody(page)}</div>
-        <div class="footer-note">Static prototype — data from Kalshi audit files for account ${data.accountNo}. Not connected to AdminUI or Ledgie.</div>
+        <div class="footer-note">Prototype data from Kalshi audit files · Account ${data.accountNo} · Not connected to live AdminUI</div>
       </div>
     </section>`;
 }
 
 function renderNav() {
-  const sections = [...new Set(pages.map((p) => p.section))];
-  return sections
-    .map((section) => {
-      const items = pages
-        .filter((p) => p.section === section)
-        .map(
-          (p) => `
-          <li class="nav-item">
-            <button class="nav-link ${p.changed ? "changed" : ""}" type="button" data-nav="${p.id}">
-              <span class="dot"></span>${p.title}
-            </button>
-          </li>`
-        )
-        .join("");
-      return `<div class="sidebar-section">${section}</div><ul class="nav-list">${items}</ul>`;
-    })
-    .join("");
+  return `<ul class="nav-list">${pages
+    .map(
+      (p) => `
+      <li class="nav-item">
+        <button class="nav-link ${p.changed ? "changed" : ""}" type="button" data-nav="${p.id}">${p.title}</button>
+      </li>`
+    )
+    .join("")}</ul>`;
 }
 
 function refreshPageBody(pageId) {
@@ -426,8 +431,10 @@ function setActivePage(pageId) {
   if (!page) return;
   document.querySelectorAll(".page-panel").forEach((el) => el.classList.toggle("active", el.dataset.page === page.id));
   document.querySelectorAll(".nav-link").forEach((el) => el.classList.toggle("active", el.dataset.nav === page.id));
-  document.getElementById("breadcrumb-current").textContent = page.breadcrumb;
-  document.title = `${page.title} · AdminUI PM Mockup V2`;
+  document.getElementById("page-title").textContent = page.title;
+  document.getElementById("page-subtitle").textContent =
+    page.description || `Ledgie · Account ${data.accountNo} · Trade date ${data.tradeDate}`;
+  document.title = `${page.title} · Admin UI`;
   history.replaceState({ pageId: page.id }, "", `#${page.id}`);
 }
 
